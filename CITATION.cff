@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this chart or the transcribed data, please cite the article below."
+title: "Closures in Bangladesh's fish and shrimp value chains during Covid-19 (chart and data)"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/razin-kabir/fish-shrimp-covid-resilience"
+authors:
+  - family-names: Kabir
+    given-names: Razin
+    affiliation: International Food Policy Research Institute (IFPRI)
+preferred-citation:
+  type: article
+  title: "Shocks and the determinants of resilience: Fish and shrimp value chains in Bangladesh after Covid-19"
+  journal: "Applied Economic Perspectives and Policy"
+  year: 2023
+  volume: 45
+  issue: 4
+  start: 1835
+  end: 1862
+  doi: "10.1002/aepp.13356"
+  authors:
+    - family-names: Kabir
+      given-names: Razin Iqbal
+    - family-names: Bin Khaled
+      given-names: Muhammad Nahian
+    - family-names: Narayanan
+      given-names: Sudha
+    - family-names: Rashid
+      given-names: Shahidur

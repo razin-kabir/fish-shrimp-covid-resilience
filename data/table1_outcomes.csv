@@ -1,0 +1,19 @@
+chain,segment,round,survey_period,n,closure_pct,no_reopening_planned_pct,profits_decreased_pct,lower_household_income_pct,food_insecurity_pct
+Fish,Farmers,1,Mar-Apr 2021,713,14,10,65,76,30
+Fish,Traders,1,Mar-Apr 2021,265,5,2,86,84,36
+Fish,Hatcheries,1,Mar-Apr 2021,121,7,5,73,74,13
+Fish,Feed millers,1,Mar-Apr 2021,24,29,17,67,75,0
+Shrimp,Farmers,1,Mar-Apr 2021,521,7,3,78,82,29
+Shrimp,Traders,1,Mar-Apr 2021,15,13,0,93,93,0
+Shrimp,Hatcheries,1,Mar-Apr 2021,28,14,11,61,79,0
+Shrimp,Processors,1,Mar-Apr 2021,21,29,14,67,90,0
+Shrimp,Exporters,1,Mar-Apr 2021,42,33,31,57,86,0
+Fish,Farmers,2,Jun-Jul 2021,650,21,12,34,61,29
+Fish,Traders,2,Jun-Jul 2021,238,14,8,68,79,36
+Fish,Hatcheries,2,Jun-Jul 2021,114,24,9,61,76,12
+Fish,Feed millers,2,Jun-Jul 2021,21,33,0,52,90,10
+Shrimp,Farmers,2,Jun-Jul 2021,497,15,6,27,51,21
+Shrimp,Traders,2,Jun-Jul 2021,14,14,7,50,36,0
+Shrimp,Hatcheries,2,Jun-Jul 2021,24,33,21,54,71,0
+Shrimp,Processors,2,Jun-Jul 2021,12,42,42,50,92,0
+Shrimp,Exporters,2,Jun-Jul 2021,30,47,30,27,87,3

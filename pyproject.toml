@@ -1,0 +1,14 @@
+[project]
+name = "fish-shrimp-covid-resilience"
+version = "1.0.0"
+description = "Figure: closures of fish and shrimp value chain actors in Bangladesh during Covid-19, from Kabir et al. (2023)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.10.9",
+    "pandas>=3.0.2",
+]
+
+[tool.uv]
+package = false

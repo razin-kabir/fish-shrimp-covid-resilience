@@ -1,0 +1,16 @@
+name: reproduce-figure
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install pinned dependencies
+        run: uv sync --frozen
+      - name: Rebuild the chart from data/table1_outcomes.csv
+        run: uv run python make_figure.py
