@@ -51,7 +51,7 @@ def load() -> pd.DataFrame:
 
 def draw(wide: pd.DataFrame, theme: str) -> None:
     c = THEMES[theme]
-    fig, ax = plt.subplots(figsize=(7.6, 5.7), dpi=200)
+    fig, ax = plt.subplots(figsize=(7.6, 6.0), dpi=200)
     fig.patch.set_alpha(0)
     ax.set_facecolor("none")
 
@@ -73,48 +73,48 @@ def draw(wide: pd.DataFrame, theme: str) -> None:
         # ring filled with the page colour so the connecting line doesn't show through
         ax.scatter(rec.r1, y, s=70, facecolor=c["page"], edgecolor=c["soft"], linewidth=1.6, zorder=2)
         ax.scatter(rec.r2, y, s=95, color=c["accent"], edgecolor=c["page"], linewidth=1.6, zorder=3)
-        ax.text(rec.r1 - 1.4, y, f"{rec.r1:.0f}", ha="right", va="center", fontsize=8.5, color=c["soft"])
-        ax.text(rec.r2 + 1.4, y, f"{rec.r2:.0f}%", ha="left", va="center", fontsize=9,
+        ax.text(rec.r1 - 1.4, y, f"{rec.r1:.0f}", ha="right", va="center", fontsize=9.5, color=c["soft"])
+        ax.text(rec.r2 + 1.4, y, f"{rec.r2:.0f}%", ha="left", va="center", fontsize=10,
                 color=c["ink"], fontweight="semibold")
         small = rec.n2 < SMALL_N
-        ax.text(-2.5, y, rec.segment, ha="right", va="center", fontsize=9.5, color=c["ink"])
+        ax.text(-2.5, y, rec.segment, ha="right", va="center", fontsize=10.5, color=c["ink"])
         ax.text(xmax + 9, y, f"{rec.n1:.0f} / {rec.n2:.0f}{'*' if small else ''}", ha="right",
-                va="center", fontsize=8.5, color=c["soft"])
+                va="center", fontsize=9.5, color=c["soft"])
     for chain, y in headers:
-        ax.text(-2.5, y, f"{chain} value chain", ha="right", va="center", fontsize=9.5,
+        ax.text(-2.5, y, f"{chain} value chain", ha="right", va="center", fontsize=10.5,
                 color=c["ink"], fontweight="semibold")
-    ax.text(xmax + 9, headers[0][1], "Respondents R1 / R2", ha="right", va="center", fontsize=8.5, color=c["soft"])
+    ax.text(xmax + 9, headers[0][1], "Respondents R1 / R2", ha="right", va="center", fontsize=9.5, color=c["soft"])
 
     ax.set_xlim(0, xmax + 9)
     ax.set_ylim(rows[-1][1] - 0.8, headers[0][1] + 0.6)
     ax.set_xticks(range(0, 51, 10))
     ax.set_xticklabels([f"{x}%" for x in range(0, 51, 10)])
-    ax.tick_params(axis="x", colors=c["soft"], labelsize=8.5, length=0, pad=6)
+    ax.tick_params(axis="x", colors=c["soft"], labelsize=9.5, length=0, pad=6)
     ax.set_yticks([])
     for side in ax.spines.values():
         side.set_visible(False)
     ax.set_xlabel("Share of surveyed actors closed at the time of the survey", color=c["soft"],
-                  fontsize=8.5, labelpad=8)
+                  fontsize=9.5, labelpad=8)
 
-    fig.text(0.03, 0.965, "Closures kept rising a year into the pandemic", fontsize=14,
+    fig.text(0.03, 0.965, "Closures kept rising a year into the pandemic", fontsize=15.5,
              fontweight="semibold", color=c["ink"], va="top")
-    fig.text(0.03, 0.915, "Fish and shrimp value chain actors in Bangladesh that had closed, by segment",
-             fontsize=9.5, color=c["soft"], va="top")
+    fig.text(0.03, 0.912, "Fish and shrimp value chain actors in Bangladesh that had closed, by segment",
+             fontsize=10.5, color=c["soft"], va="top")
     legend = [Line2D([], [], ls="none", marker="o", ms=7, mfc=c["page"], mec=c["soft"], mew=1.6,
                      label="Round 1 (Mar–Apr 2021)"),
               Line2D([], [], ls="none", marker="o", ms=8, mfc=c["accent"], mec=c["page"], mew=1.2,
                      label="Round 2 (Jun–Jul 2021)")]
-    leg = fig.legend(handles=legend, loc="upper left", bbox_to_anchor=(0.025, 0.885), ncol=2,
-                     frameon=False, fontsize=9, handletextpad=0.4, columnspacing=1.6)
+    leg = fig.legend(handles=legend, loc="upper left", bbox_to_anchor=(0.025, 0.88), ncol=2,
+                     frameon=False, fontsize=10, handletextpad=0.4, columnspacing=1.6)
     for t in leg.get_texts():
         t.set_color(c["ink"])
     fig.text(0.03, 0.02,
              f"* Fewer than {SMALL_N} respondents in Round 2; a single respondent shifts the share by 3–8 points.\n"
              "Source: Kabir, Bin Khaled, Narayanan & Rashid (2023), Applied Economic Perspectives and Policy, "
              "Table 1.",
-             fontsize=7.5, color=c["soft"], va="bottom", linespacing=1.5)
+             fontsize=8.5, color=c["soft"], va="bottom", linespacing=1.5)
 
-    fig.subplots_adjust(left=0.2, right=0.97, top=0.8, bottom=0.2)
+    fig.subplots_adjust(left=0.21, right=0.97, top=0.79, bottom=0.2)
     OUT.mkdir(exist_ok=True)
     path = OUT / f"closures_by_segment_{theme}.png"
     fig.savefig(path, transparent=True, metadata={"Software": None})
